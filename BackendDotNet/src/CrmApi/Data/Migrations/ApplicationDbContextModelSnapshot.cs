@@ -824,6 +824,34 @@ namespace CrmApi.Data.Migrations
                     b.ToTable("messages", (string)null);
                 });
 
+            modelBuilder.Entity("CrmApi.Models.Entities.Permission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Module")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Permissions");
+                });
+
             modelBuilder.Entity("CrmApi.Models.Entities.Qualification", b =>
                 {
                     b.Property<int>("Id")
@@ -846,6 +874,31 @@ namespace CrmApi.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Qualifications");
+                });
+
+            modelBuilder.Entity("CrmApi.Models.Entities.RolePermission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("PermissionId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PermissionId");
+
+                    b.ToTable("RolePermissions");
                 });
 
             modelBuilder.Entity("CrmApi.Models.Entities.Salary", b =>
@@ -1159,6 +1212,17 @@ namespace CrmApi.Data.Migrations
                     b.Navigation("Sender");
                 });
 
+            modelBuilder.Entity("CrmApi.Models.Entities.RolePermission", b =>
+                {
+                    b.HasOne("CrmApi.Models.Entities.Permission", "Permission")
+                        .WithMany("RolePermissions")
+                        .HasForeignKey("PermissionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Permission");
+                });
+
             modelBuilder.Entity("CrmApi.Models.Entities.Salary", b =>
                 {
                     b.HasOne("CrmApi.Models.Entities.User", "Agent")
@@ -1173,6 +1237,11 @@ namespace CrmApi.Data.Migrations
             modelBuilder.Entity("CrmApi.Models.Entities.Attendance", b =>
                 {
                     b.Navigation("Breaks");
+                });
+
+            modelBuilder.Entity("CrmApi.Models.Entities.Permission", b =>
+                {
+                    b.Navigation("RolePermissions");
                 });
 
             modelBuilder.Entity("CrmApi.Models.Entities.User", b =>
