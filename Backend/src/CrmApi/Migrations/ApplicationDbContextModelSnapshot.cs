@@ -529,13 +529,31 @@ namespace CrmApi.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<int>("ScoreAccueil")
+                        .HasColumnType("integer");
+
                     b.Property<int>("ScoreArgumentation")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ScoreClient")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ScoreConclusion")
                         .HasColumnType("integer");
 
                     b.Property<int>("ScoreEcoute")
                         .HasColumnType("integer");
 
+                    b.Property<int>("ScoreEfficacite")
+                        .HasColumnType("integer");
+
                     b.Property<int>("ScoreEmpathie")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ScoreEnergie")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ScoreOperateur")
                         .HasColumnType("integer");
 
                     b.Property<float>("ScorePercentage")
@@ -548,6 +566,9 @@ namespace CrmApi.Migrations
                         .HasColumnType("integer");
 
                     b.Property<int>("ScoreVente")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ScoreVoix")
                         .HasColumnType("integer");
 
                     b.Property<bool>("ScriptRespected")
@@ -568,6 +589,10 @@ namespace CrmApi.Migrations
 
                     b.Property<string>("Transcription")
                         .HasColumnType("text");
+
+                    b.Property<string>("TranscriptionStatus")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.HasKey("Id");
 
