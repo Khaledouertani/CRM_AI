@@ -28,6 +28,15 @@ using Microsoft.OpenApi.Models;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// La cle JWT n'est jamais dans le code : elle vient de Jwt__Secret ou de "dotnet user-secrets".
+var jwtSecret = builder.Configuration["Jwt:Secret"];
+if (string.IsNullOrWhiteSpace(jwtSecret) || Encoding.UTF8.GetByteCount(jwtSecret) < 32)
+{
+    throw new InvalidOperationException(
+        "Cle JWT manquante ou trop courte (32 caracteres minimum). Voir la section Developpement local du README.");
+}
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact",
@@ -45,6 +54,7 @@ builder.Services.Configure<AppConfig>(builder.Configuration.GetSection("App"));
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
 builder.Services.Configure<OllamaSettings>(builder.Configuration.GetSection("Ollama"));
 builder.Services.Configure<WeightsConfig>(builder.Configuration.GetSection("Weights"));
+builder.Services.Configure<WhisperSettings>(builder.Configuration.GetSection("Whisper"));
 builder.Services.Configure<AlertThresholds>(builder.Configuration.GetSection("Alerts"));
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -131,6 +141,7 @@ builder.Services.AddScoped<ILeadService, LeadService>();
 builder.Services.AddScoped<IChatService, ChatService>();
 builder.Services.AddSingleton<WebSocketConnectionManager>();
 builder.Services.AddScoped<IAiService, AiService>();
+builder.Services.AddScoped<ITranscriptionService, TranscriptionService>();
 
 builder.Services.AddHttpClient("Ollama");
 

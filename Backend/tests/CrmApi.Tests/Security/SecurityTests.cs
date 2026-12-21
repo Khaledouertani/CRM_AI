@@ -12,7 +12,7 @@ public class SecurityTests
 {
     private readonly JwtSettings _jwtSettings = new()
     {
-        Secret = "crm_ai_secret_key_2026_stable_do_not_change",
+        Secret = "cle_de_test_uniquement_pas_un_vrai_secret_1234",
         ExpirationHours = 24,
         Issuer = "crm-api",
         Audience = "crm-api-users",

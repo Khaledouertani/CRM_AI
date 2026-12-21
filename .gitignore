@@ -104,6 +104,8 @@ __build__/
 # ------------------------- Model Files (if downloaded) -----------------
 models/
 !BackendDotNet/**/Models/
+!Backend/src/CrmApi/Models/
+!Backend/src/CrmApi/Models/**
 *.bin
 *.h5
 *.onnx
@@ -154,6 +156,9 @@ BackendDotNet/TestResults/
 Backend/**/bin/
 Backend/**/obj/
 Backend/TestResults/
+
+# Outils externes
+ffmpeg.exe
 
 # Frontend test & coverage
 frontend/coverage/
