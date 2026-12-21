@@ -157,6 +157,9 @@ Backend/**/bin/
 Backend/**/obj/
 Backend/TestResults/
 
+# Outils externes
+ffmpeg.exe
+
 # Frontend test & coverage
 frontend/coverage/
 frontend/test-results/
