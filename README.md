@@ -67,6 +67,18 @@ chmod +x deploy.sh
 ./deploy.sh
 ```
 
+## Développement local
+
+La clé JWT n'est pas dans le code. Avant le premier lancement du backend, il faut en créer une :
+
+```bash
+cd Backend/src/CrmApi
+dotnet user-secrets set "Jwt:Secret" "une_cle_longue_et_aleatoire_de_32_caracteres_minimum"
+dotnet run
+```
+
+La clé reste sur votre ordinateur et n'est jamais envoyée sur GitHub.
+
 ## Variables d'environnement
 
 Fichier : `.env`

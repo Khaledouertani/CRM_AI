@@ -140,6 +140,7 @@ jobs:
           ConnectionStrings__DefaultConnection: "Host=localhost;Port=5432;Database=pfe_crm_ia;Username=postgres;Password=postgres"
           ASPNETCORE_URLS: "http://0.0.0.0:5190"
         run: |
+          export Jwt__Secret="$(openssl rand -hex 32)"
           nohup dotnet run --configuration Release --no-build --project CrmApi.csproj > /tmp/backend.log 2>&1 &
           echo "Backend PID: $!"
           for i in $(seq 1 60); do

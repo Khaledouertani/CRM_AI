@@ -2,7 +2,7 @@ namespace CrmApi.Helpers;
 
 public class JwtSettings
 {
-    public string Secret { get; set; } = "crm_ai_secret_key_2026_stable_do_not_change";
+    public string Secret { get; set; } = string.Empty;
     public int ExpirationHours { get; set; } = 24;
     public string Issuer { get; set; } = "crm-api";
     public string Audience { get; set; } = "crm-api-users";

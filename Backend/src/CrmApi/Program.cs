@@ -28,6 +28,15 @@ using Microsoft.OpenApi.Models;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// La cle JWT n'est jamais dans le code : elle vient de Jwt__Secret ou de "dotnet user-secrets".
+var jwtSecret = builder.Configuration["Jwt:Secret"];
+if (string.IsNullOrWhiteSpace(jwtSecret) || Encoding.UTF8.GetByteCount(jwtSecret) < 32)
+{
+    throw new InvalidOperationException(
+        "Cle JWT manquante ou trop courte (32 caracteres minimum). Voir la section Developpement local du README.");
+}
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact",
